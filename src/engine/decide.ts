@@ -8,7 +8,7 @@ export function decide(
     memoryConfidence >= 0.75 &&
     proposedCorrections.length > 0
   ) {
-    return false; // auto-accept
+    return false;
   }
   return true;
 }

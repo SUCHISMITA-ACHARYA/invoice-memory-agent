@@ -1,11 +1,9 @@
 export function applyMemory(invoice: any, memories: any[]) {
   const proposedCorrections: string[] = [];
-  const appliedRules = new Set<string>(); // prevent duplicates
+  const appliedRules = new Set<string>(); 
 
   for (const m of memories) {
-    // -----------------------------
-    // 1. Supplier GmbH: service date
-    // -----------------------------
+    
     if (
       m.rule === "Leistungsdatum=serviceDate" &&
       !appliedRules.has(m.rule) &&
@@ -19,9 +17,7 @@ export function applyMemory(invoice: any, memories: any[]) {
       appliedRules.add(m.rule);
     }
 
-    // --------------------------------
-    // 2. Parts AG: VAT already included
-    // --------------------------------
+  
     if (
       m.rule === "VAT_INCLUDED_RECALCULATE" &&
       !appliedRules.has(m.rule) &&
